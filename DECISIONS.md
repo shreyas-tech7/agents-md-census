@@ -2,6 +2,18 @@
 
 One line per choice: what was picked, what else was weighed, and why.
 
+---
+
+## D-001: December 2026 cleanup
+- Date: 2026-12-02
+- Status: Accepted
+- Decision: December 2026 cleanup: standard files, CI checks, fixes listed in PR
+- Why: Every repo should carry the same agent rules, runbook, secret scan and required-files check, so any agent can pick it up safely.
+- Options we skipped: Leave the repo as it was. Rewrite AGENTS.md from scratch (loses the tested commands).
+- Undo cost: low. Revert the merge commit.
+
+## Earlier decisions
+
 - 2026-11-20 Name: `agents-md-census`. PyPI and npm both answer 404 for it (checked 2026-11-20) and it matches the repo name. The brief says no package is needed, so no backup names were checked.
 - 2026-11-20 Collection path 2 (search works, trees answer 403): sample through Search, collect through `raw.githubusercontent.com/<repo>/HEAD/<path>` at fixed paths. Probe results are in `docs/ENVIRONMENT.md`.
 - 2026-11-20 Sample size target 1,000+: the proxy adds a token to Search calls (limit 30 a minute, the authenticated search limit), so the "token" branch of Done means 4 applies. Our code never sees or sends that token.

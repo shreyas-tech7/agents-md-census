@@ -86,6 +86,29 @@ To collect a small sample of your own (about 10 minutes at 3 repos per stratum):
 
 Set `GH_TOKEN` to a token that can only read public data to raise the Search limit. Never paste a token into a chat or commit it.
 
+## Test, lint and deploy
+
+- Test: `make test` runs every test offline.
+- Lint: `make lint` runs ruff.
+- Self-check: `make self-check` checks this repo's own AGENTS.md and CLAUDE.md for drift.
+- Deploy: the report is static HTML in `docs/report/`. New data comes from the manual pilot and full-run workflows. See [RUNBOOK.md](RUNBOOK.md).
+
+## Environment variables
+
+Names only. Both are optional. See [.env.example](.env.example).
+
+- `GH_TOKEN`: a read-only GitHub token that raises the rate limit.
+- `GITHUB_TOKEN`: the same, as GitHub Actions sets it.
+
+## Folder map
+
+- `src/census/`: the fetcher, sampler, collector, analysis, drift detector and report.
+- `tests/`: offline tests with a fake server.
+- `eval/`: labeled snippets for the drift detector.
+- `data/`: the released dataset.
+- `results/`: summary and detector scores.
+- `docs/report/`: the report site.
+
 ## Limits
 
 The short version is below. Read [LIMITATIONS.md](LIMITATIONS.md) before you quote a number, and [METHODOLOGY.md](METHODOLOGY.md) for how each number is made.
