@@ -2,7 +2,7 @@
 
 **What:** `agents-md-census` measures how public repos write instructions for AI coding agents (AGENTS.md, CLAUDE.md, Copilot, Gemini, Cursor, SKILL.md) and how often the commands in them drift from the real `package.json` scripts, `Makefile` targets and poe tasks. It releases an open dataset and a static report.
 
-**Status:** v0.1.0-rc1 on branch `claude/build-agents-md-census`. See `PROGRESS.md`.
+**Status:** v0.1.0-rc1, merged to `main`. See `PROGRESS.md`.
 
 **Stack:** Python 3.11+, standard library only at run time. pytest and ruff for development. No network in tests.
 
@@ -38,6 +38,12 @@
 ## Skills that fit
 
 superpowers `test-driven-development`, `systematic-debugging`, `verification-before-completion`. ponytail for code. humanizer for docs.
+
+## Next work
+
+- Run the full census workflow and publish the report with GitHub Pages.
+- Collect `.cursor/rules/` and nested `SKILL.md` files once a tree listing works.
+- Tag v0.1.0 after the human steps pass.
 
 ## Do not read
 
